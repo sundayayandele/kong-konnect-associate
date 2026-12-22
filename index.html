@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kong Konnect Certified Associate - Practice Exam</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#16202e;--mut:#5b6879;--line:#dfe5ec;--brand:#0a5cff;--brand2:#e8f0ff;--ok:#0f8a4b;--okbg:#e6f6ed;--bad:#c62828;--badbg:#fdeaea;--warn:#b26a00;--warnbg:#fff4e0;--flag:#e0a100}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{position:sticky;top:0;z-index:10;background:#0b1b33;color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px}
+header.top h1{font-size:16px;margin:0;font-weight:600;flex:1}
+#timer{font:600 20px/1 ui-monospace,Menlo,Consolas,monospace;padding:6px 12px;border-radius:8px;background:#16294a}
+#timer.low{background:#b71c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+h2{margin-top:0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 16px;color:var(--ink)}
+button:hover{border-color:var(--brand)}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.primary:hover{filter:brightness(1.08)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 280px;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--mut);font-size:13px}
+.tag{background:var(--brand2);color:var(--brand);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px}
+.tag.multi{background:var(--warnbg);color:var(--warn)}
+.q{font-size:18px;font-weight:600;margin:6px 0 16px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--brand2)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1f5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.sel .k{background:var(--brand);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.no .k{background:var(--bad);color:#fff}
+.opt.static{cursor:default}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav .sp{flex:1}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.palette button{padding:6px 0;font-size:13px;position:relative}
+.palette button.ans{background:var(--brand2);border-color:var(--brand);color:var(--brand);font-weight:600}
+.palette button.cur{outline:2px solid var(--ink)}
+.palette button.fl::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--flag)}
+.legend{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.8}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c,var(--brand)) calc(var(--p)*1%),#e6ebf1 0);display:flex;align-items:center;justify-content:center}
+.ring span{background:#fff;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.verdict{padding:10px 14px;border-radius:10px;font-weight:600;margin:8px 0}
+.verdict.g{background:var(--okbg);color:var(--ok)}.verdict.y{background:var(--warnbg);color:var(--warn)}.verdict.r{background:var(--badbg);color:var(--bad)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.bar{height:10px;background:#e6ebf1;border-radius:6px;overflow:hidden;min-width:120px}.bar i{display:block;height:100%;background:var(--brand)}
+.bar i.lo{background:var(--bad)}.bar i.mid{background:#e0a100}.bar i.hi{background:var(--ok)}
+.rev{border-left:5px solid var(--line)}
+.rev.c{border-left-color:var(--ok)}.rev.w{border-left-color:var(--bad)}.rev.u{border-left-color:var(--flag)}
+.expl{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.expl h4{margin:0 0 6px;font-size:14px}
+.refs{margin:8px 0 0;padding-left:18px;font-size:13px}
+.refs a{color:var(--brand)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.c{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}.pill.u{background:var(--warnbg);color:var(--warn)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+dialog{border:none;border-radius:12px;padding:22px;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+ul.clean{padding-left:20px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Kong Konnect Certified Associate &mdash; Practice Exam</h1>
+  <span id="progressTxt" class="small" style="color:#9db2d3"></span>
+  <div id="timer" class="hide">60:00</div>
+</header>
+<main>
+
+<!-- START -->
+<section id="start" class="card">
+  <h2>Practice exam: 60 questions &middot; 60 minutes</h2>
+  <p>Each attempt randomly draws <b>60 unique questions</b> from a bank of <b><span id="bankN"></span> questions</b>. The draw is balanced across the exam domains (half of each domain's questions) and prefers questions you have not yet seen in earlier attempts on this browser. No question repeats within an attempt, and the answer options are shuffled every time.</p>
+  <table id="domTable"></table>
+  <ul class="clean">
+    <li>Questions marked <span class="tag multi">Select TWO</span> need <b>both</b> correct options (all-or-nothing). All others have one correct answer.</li>
+    <li>Answers, detailed explanations and references are shown <b>only after you submit</b> or when the 60:00 timer runs out (auto-submit).</li>
+    <li>You can flag questions for review and move freely between questions. Unanswered questions score zero.</li>
+    <li>Real exam pass mark is <b>75%</b>; your readiness target is <b>90%</b>.</li>
+  </ul>
+  <p id="history" class="small"></p>
+  <button class="primary" id="btnStart">Start new attempt</button>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="hide">
+  <div class="grid">
+    <div class="card">
+      <div class="meta"><span id="qNo"></span><span class="tag" id="qDom"></span><span class="tag multi hide" id="qMulti">Select TWO</span><span id="flagState"></span></div>
+      <div class="q" id="qText"></div>
+      <div id="opts"></div>
+      <div class="nav">
+        <button id="btnPrev">&larr; Previous</button>
+        <button id="btnFlag">&#9873; Flag for review</button>
+        <span class="sp"></span>
+        <button id="btnNext">Next &rarr;</button>
+        <button class="danger" id="btnSubmit">Submit exam</button>
+      </div>
+    </div>
+    <aside class="card">
+      <b>Question navigator</b>
+      <div class="palette" id="palette" style="margin-top:10px"></div>
+      <div class="legend">
+        <span class="dot" style="background:var(--brand2);border:1px solid var(--brand)"></span>Answered
+        <span class="dot" style="background:#fff;border:1px solid var(--line);margin-left:8px"></span>Unanswered<br>
+        <span class="dot" style="background:var(--flag);border-radius:50%"></span>Flagged
+      </div>
+      <p class="small" id="summaryLine"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="hide">
+  <div class="card">
+    <h2>Results</h2>
+    <div class="score">
+      <div class="ring" id="ring"><span id="pct"></span></div>
+      <div>
+        <div id="scoreLine" style="font-size:20px;font-weight:700"></div>
+        <div id="verdict" class="verdict"></div>
+        <div class="small" id="timeLine"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Performance by domain</h3>
+    <table id="domResults"></table>
+    <p class="small" id="focus"></p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Answer review</h3>
+    <div class="filters" id="filters"></div>
+    <div id="review"></div>
+  </div>
+  <div class="card">
+    <button class="primary" id="btnAgain">Start another random 60-question attempt</button>
+    <button id="btnTop">Back to top</button>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0" id="dlgTitle"></h3>
+  <p id="dlgBody"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button id="dlgNo">Cancel</button><button class="danger" id="dlgYes">Submit</button>
+  </div>
+</dialog>
+
+<script>
+// Helper: options prefixed with "*" are correct. s = single answer, m = select TWO.
+const BANK = [];
+let _n = 0;
+function Q(d, t, q, o, e, r) { _n++; BANK.push({ id: _n, d, t, q, o, e, r }); }
+
+// ======================= PLATFORM FUNDAMENTALS (14) =======================
+Q("PF","s","Which technology stack is Kong Gateway built on?",
+ ["*NGINX as the core reverse proxy, extended through OpenResty and its LuaJIT runtime","Envoy proxy extended with Go filters","Apache HTTP Server with mod_proxy and Python plugins","HAProxy with a Java plugin runtime"],
+ "Kong Gateway sits on top of NGINX (the high-performance core reverse proxy). OpenResty adds the LuaJIT runtime and modules that let NGINX be extended with dynamic scripting, and Kong Gateway layers API governance (authentication, security, traffic control, caching) on top.",
+ ["ov|Kong is built on top of NGINX"]);
+
+Q("PF","s","What is the role of OpenResty in the Kong Gateway runtime?",
+ ["*It provides a LuaJIT runtime and modules that extend NGINX with dynamic scripting","It is the control plane that stores all gateway configuration","It is the Kong-hosted SaaS that issues OAuth 2.0 tokens","It is the declarative configuration tool used to sync YAML files"],
+ "The runtime layers are NGINX (core reverse proxy) -> OpenResty (LuaJIT runtime that makes NGINX scriptable) -> Kong Gateway (enterprise API governance). OpenResty is what allows Kong plugins to run Lua code in the request lifecycle.",
+ ["ov|Kong is built on top of NGINX"]);
+
+Q("PF","s","In a Konnect deployment, which component runs inside your own infrastructure and processes the API traffic when you use self-managed hybrid?",
+ ["*The data plane","The control plane","The Developer Portal","The Metering & Billing service"],
+ "The data plane is the lightweight, high-performance runtime that processes API traffic. The control plane is the centralized management, configuration and visibility layer hosted by Kong. In self-managed hybrid the data plane nodes run in your datacenter/VPC and send analytics to the control plane while receiving configuration from it.",
+ ["ov|Architectural Foundation","ov|Option 1: Self-Managed Deployment"]);
+
+Q("PF","s","In Konnect Hybrid with self-hosted data plane nodes, which statement is correct?",
+ ["*Kong hosts the control plane; you run the data plane nodes, which receive configuration and send analytics to Konnect","You host the control plane and Kong runs the data planes","Both control and data planes are hosted by Kong in a shared multi-tenant cluster","The data plane stores configuration and pushes it up to the control plane on request"],
+ "The Konnect control plane is SaaS (hosted and operated by Kong). Data planes are the nodes that actually handle traffic; in hybrid mode you operate them in your own infrastructure. Configuration flows control plane -> data plane, and analytics/telemetry flows data plane -> control plane.",
+ ["ov|Konnect Deployment Patterns","ov|Why a SaaS Control Plane?"]);
+
+Q("PF","m","Which TWO deployment options have data plane nodes that are fully managed by Kong (you host nothing)? (Select TWO)",
+ ["*Dedicated Cloud Gateways","*Serverless Gateways","Self-managed hybrid on your own Kubernetes cluster","Self-managed nodes on RHEL or Ubuntu in your datacenter","Docker containers you run in OpenShift"],
+ "The deck lists four deployment modes: Self-managed Hybrid, Konnect Hybrid, Konnect Dedicated Cloud Gateways and Konnect Serverless Gateways. With Dedicated Cloud Gateways and Serverless Gateways the data plane nodes live inside Konnect and Kong operates them. Anything on your Kubernetes, OpenShift, Docker or Linux hosts is customer-managed.",
+ ["ov|Architectural Foundation","ov|Konnect Deployment Patterns"]);
+
+Q("PF","s","Which statement about Dedicated Cloud Gateways is correct?",
+ ["*Each gateway runs on isolated, single-tenant infrastructure in AWS, Azure or GCP while the Konnect control plane stays multi-tenant","Data planes are shared multi-tenant while the control plane is dedicated to your organization","They can only be deployed on-premises in your own datacenter","Kong provisions them but you are responsible for upgrades and scaling"],
+ "Dedicated Cloud Gateways are fully managed data plane nodes on isolated single-tenant infrastructure in AWS, Azure or GCP. You control size and location; Kong provisions, scales, upgrades and operates them. The control plane remains multi-tenant; only the data planes are dedicated to your organization.",
+ ["ov|What is a Dedicated Cloud Gateway"]);
+
+Q("PF","s","What uptime SLA does Konnect advertise for Dedicated Cloud Gateways?",
+ ["*99.99% (about 4.3 minutes of downtime per month)","99.9% (about 43 minutes of downtime per month)","99.5% (about 3.6 hours of downtime per month)","100% with no allowed downtime"],
+ "The platform overview states a 99.99% uptime SLA for Dedicated Cloud Gateways, which equates to roughly 4.3 minutes of downtime per month (the 'four nines' level). 99.9% would allow about 43 minutes per month, so remember the 4.3-minute figure as the marker for 99.99%. Note the SLA applies to the Kong-managed Dedicated Cloud Gateways, not to data plane nodes you run yourself.",
+ ["ov|What is a Dedicated Cloud Gateway"]);
+
+Q("PF","s","Which of the following is NOT a stated benefit of using a SaaS control plane in Konnect?",
+ ["*Your team must manage control plane database backups and availability","Centralized governance as a single source of truth for all API policies","Enhanced resiliency because Kong manages uptime and availability of the control plane","Reduced overhead so teams focus on APIs rather than managing infrastructure"],
+ "The three stated benefits are centralized governance, enhanced resiliency and reduced overhead. Running and backing up the control plane is exactly the burden a SaaS control plane removes, so it cannot be a benefit.",
+ ["ov|Why a SaaS Control Plane?"]);
+
+Q("PF","s","With a self-managed / on-prem deployment, who is responsible for provisioning servers, scaling, configuration backups, network security and maintenance?",
+ ["*Your team (full ownership)","Kong, as part of the Konnect subscription","Kong for the control plane and the cloud provider for data planes","The identity provider that handles SSO"],
+ "Self-managed deployment gives full infrastructure choice (datacenter, private cloud, VPC; containers or enterprise Linux) but also full ownership: your team is responsible for provisioning, scaling, configuration backups, network security and maintenance.",
+ ["ov|Option 1: Self-Managed Deployment"]);
+
+Q("PF","s","What best describes the business value of Konnect beyond the open-source/core Kong Gateway?",
+ ["*It is a unified platform for managing the full lifecycle of APIs, with flexible deployment options","It is only a hosted version of the proxy with no additional capabilities","It replaces the need for any data plane by running everything in the browser","It is a billing system that only handles payments and tax"],
+ "Key takeaways: Kong started as an open-source gateway built on NGINX; at the core Kong Gateway proxies your traffic; Konnect offers more as a unified platform covering the full API lifecycle; and Kong/Konnect give flexibility in how gateways are deployed.",
+ ["ov|Key Takeaways"]);
+
+Q("PF","s","Which set represents the lifecycle stages shown for the Konnect platform?",
+ ["*Design, Run, Manage, Govern & Publish","Plan, Build, Test, Retire","Ingest, Meter, Rate, Invoice","Discover, Register, Approve, Revoke"],
+ "The Konnect platform slide groups capabilities into Design, Run, Manage and Govern & Publish. The other options describe unrelated flows (software delivery, the metering-to-billing pipeline, developer portal onboarding).",
+ ["ov|The Konnect Platform"]);
+
+Q("PF","s","How do data plane nodes securely connect to the control plane in the hybrid CP/DP model?",
+ ["*Nodes initiate an mTLS connection to the control plane and receive configuration dynamically","The control plane opens inbound SSH sessions to each node","Nodes poll the control plane using unauthenticated HTTP","The control plane sends configuration over email-verified webhooks"],
+ "AI Gateway is built on Kong Gateway and uses the standard hybrid CP/DP architecture: data plane nodes initiate an mTLS connection to the control plane and receive configuration dynamically. Because nodes dial out, no inbound connection to your data plane is needed.",
+ ["ai|Data Plane Nodes"]);
+
+Q("PF","s","According to the workshop, what is the format and pass mark of the Kong Konnect Associate exam?",
+ ["*60 questions in 120 minutes, pass mark 75%, multiple choice and multiple answer","120 questions in 60 minutes, pass mark 90%, multiple choice only","40 questions in 90 minutes, pass mark 70%, lab-based only","60 questions in 30 minutes, pass mark 100%, true/false only"],
+ "The certification info slide lists a 120-minute proctored exam with 60 questions, a 75% pass mark and two question types (Multiple Choice and Multiple Answer). Your personal target of 90% is deliberately above the pass mark. This practice test uses 60 questions with a 60-minute limit, which is stricter than the real time allowance.",
+ ["ws|Certification Info","https://konghq.com/academy/konnect-certification"]);
+
+Q("PF","m","Which TWO statements are key takeaways about Kong and Konnect? (Select TWO)",
+ ["*Kong started as an open-source gateway built on NGINX","*Konnect is a unified platform for managing the full lifecycle of APIs","Konnect can only be deployed as a fully SaaS data plane","Kong Gateway no longer proxies traffic once Konnect is adopted","Konnect replaces NGINX with Envoy"],
+ "The takeaways are: Kong began as an open-source gateway on NGINX, Kong Gateway is the core that proxies traffic, Konnect offers more as a unified API lifecycle platform, and deployment is flexible (self-managed, hybrid, dedicated cloud, serverless).",
+ ["ov|Key Takeaways"]);
+
+// ======================= API GATEWAY (26) =======================
+Q("GW","s","What is the primary purpose of a Service object in Kong Gateway?",
+ ["*It abstracts a backend API or microservice and tells Kong where to forward traffic","It defines the rules that match incoming client requests","It represents a client application that calls your APIs","It attaches rate limiting to a group of consumers"],
+ "A Service represents the upstream (host, port, protocol, path). Routes match incoming requests, Consumers represent callers and plugins add behavior. The Service tells Kong WHERE traffic goes.",
+ ["cfg|What is a Service?"]);
+
+Q("GW","s","What is the relationship between Routes and Services?",
+ ["*Each Route is associated with exactly one Service, and a Service can have multiple Routes","Each Route can point to many Services, and each Service has exactly one Route","Routes and Services must always be one-to-one","Services are attached to Consumers, not to Routes"],
+ "A Route defines request-matching rules and is associated with exactly one Service; one Service can be exposed through many Routes (for example by different paths, hosts or methods).",
+ ["cfg|What is a Route?"]);
+
+Q("GW","s","Which sequence correctly describes how a request flows through Kong's core objects?",
+ ["*Incoming request -> matches a Route -> Route points to a Service -> Service points to the backend","Incoming request -> matches a Service -> Service selects a Route -> Route calls the backend","Incoming request -> Consumer -> Plugin -> Service -> Route","Incoming request -> Control plane -> Route -> backend"],
+ "The core relationship: request matches a Route, the Route points to a Service, and the Service points to the backend. This separation of concerns lets you change public-facing URLs without touching the backend configuration.",
+ ["cfg|The Core Relationship"]);
+
+Q("GW","m","Which TWO are matching rules a Route can use to select incoming requests? (Select TWO)",
+ ["*Paths (for example /flights)","*HTTP methods (for example GET, POST, PUT)","The read timeout of the upstream","The number of retries to the backend","The hash of the upstream response body"],
+ "Routes match on request attributes such as host, path, protocol and HTTP method. Timeouts and retries are Service properties that govern how Kong talks to the backend.",
+ ["cfg|What is a Route?","cfg|What is a Service?"]);
+
+Q("GW","s","Which Service setting defines how long Kong waits for a response from the backend?",
+ ["*Read timeout","Connect timeout","Write timeout","Retries"],
+ "Connect timeout = time to establish a connection; write timeout = time to transmit the request to the backend; read timeout = time to wait for a response from the backend. The retries property sets the number of retry attempts.",
+ ["cfg|Service Retries & Timeouts"]);
+
+Q("GW","s","Which statement best matches the roles of the four core objects?",
+ ["*Services define WHERE traffic goes, Routes define HOW traffic gets there, Plugins define WHAT happens along the way, Consumers define WHO is making the request","Services define WHO calls, Routes define WHAT happens, Plugins define WHERE, Consumers define HOW","Services define WHAT happens, Routes define WHERE, Plugins define WHO, Consumers define HOW","Services and Routes are the same object, Plugins define WHO, Consumers define WHERE"],
+ "The deck closes with this mapping: Services = where traffic goes (backends), Routes = how it gets there (public matching rules), Plugins = what happens along the way (security, traffic control, observability) and Consumers = who is making the request.",
+ ["cfg|Putting It All Together"]);
+
+Q("GW","s","What are Kong plugins?",
+ ["*Modules that execute during the request/response lifecycle and provide most of Kong's functionality beyond simple proxying","Objects that store backend host names and ports","A separate SaaS used only for billing","Kubernetes manifests that replace decK"],
+ "Plugins attach to lifecycle hooks and can authenticate, rate limit, transform, log and more. Many can either terminate a request or modify it before it proceeds, and they solve problems like inconsistent authentication.",
+ ["cfg|What are Plugins?","cfg|How Plugins Work"]);
+
+Q("GW","s","In which phase of the plugin lifecycle do authentication, authorization and rate limiting typically run?",
+ ["*Access","Certificate","Header filter","Body filter"],
+ "The Access phase handles authn, authz and rate limiting. Certificate handles the TLS handshake, Rewrite edits the request, Header filter/Body filter deal with the response, and logging runs after the response is sent, decoupled from the lifecycle.",
+ ["cfg|How Plugins Work"]);
+
+Q("GW","s","Which plugin scope is described as 'a plugin that runs on every single request' and is ideal for cross-cutting concerns such as OpenTelemetry?",
+ ["*Global","Service","Route","Consumer"],
+ "A globally configured plugin applies to all traffic through the gateway. The deck gives the OpenTelemetry plugin as a perfect global-plugin candidate.",
+ ["cfg|Global Plugins","cfg|Plugin Scoping"]);
+
+Q("GW","s","A plugin scoped to a Route has which characteristic?",
+ ["*It applies only to traffic matching that Route, allowing different policies on different endpoints of the same Service","It applies to every request that passes through the gateway","It runs only when a specific consumer authenticates","It applies to all Routes of a Service regardless of which one matched"],
+ "Route-scoped plugins are the most common and granular way to apply policies. Service-scoped plugins apply to all traffic for that Service regardless of Route; consumer-scoped apply only when that consumer makes the request.",
+ ["cfg|Scoped Plugins"]);
+
+Q("GW","s","The same plugin type is configured on both a Route and its parent Service. Which configuration is used?",
+ ["*The Route's configuration, because the most specific scope wins","The Service's configuration, because it was created first","Both configurations are merged and the stricter value wins","The request fails with a configuration conflict error"],
+ "When two plugins of the same type apply to a request, the most specific configuration wins; Kong does not merge them. A Route-level plugin therefore overrides a Service-level plugin, which in turn overrides a global one. This lets a platform team set sensible defaults at the Service or global level while application teams override them for specific Routes.",
+ ["cfg|Plugin Precedence"]);
+
+Q("GW","s","Which ordering lists plugin scopes from HIGHEST to LOWEST precedence?",
+ ["*Consumer + Route + Service -> Consumer -> Route -> Service -> Global","Global -> Service -> Route -> Consumer -> Consumer + Route + Service","Route -> Service -> Global -> Consumer","Service -> Route -> Global -> Consumer"],
+ "In the precedence hierarchy the more of Consumer, Route and Service a scope pins down, the higher it ranks: #1 Consumer+Route+Service ... #8 Consumer, #9 Consumer Group, #10 Route, #11 Service, #12 Global.",
+ ["cfg|Precedence Hierarchy"]);
+
+Q("GW","s","A rate-limiting plugin is configured on a Route (for all callers) and another is configured on a specific Consumer (everywhere). A request from that Consumer hits the Route. Which applies?",
+ ["*The Consumer-scoped plugin, because Consumer ranks above Route in the precedence list","The Route-scoped plugin, because Routes are always more specific than Consumers","Neither; Kong rejects the request","Both are applied and their limits are added together"],
+ "In the precedence table, 'Consumer' (everywhere) is #8 and 'Route' is #10, so the Consumer-scoped plugin wins for that consumer. This lets central teams set defaults (global/service/route) while specific callers get overrides.",
+ ["cfg|Precedence Hierarchy","cfg|Why Precedence Matters"]);
+
+Q("GW","s","What does a Consumer represent in Kong Gateway?",
+ ["*A user or client application of your APIs, an identity to which credentials and policies can be attached","A backend microservice that Kong proxies to","A rule that matches incoming request paths","A data plane node connected to the control plane"],
+ "Consumers move Kong from anonymous traffic to identified traffic. They are identified by credentials (API keys, JWTs, OAuth 2.0 tokens) validated by authentication plugins, and enable per-user rate limits, ACLs and per-consumer analytics.",
+ ["cfg|What is a Consumer?","cfg|Identifying a Consumer","cfg|Consumer Use Cases"]);
+
+Q("GW","s","What is a Consumer Group typically used for, according to the course?",
+ ["*Applying a policy such as a tiered rate limit (for example Gold vs Silver) to all members at once","Grouping several Routes under one Service","Grouping data plane nodes for a rolling upgrade","Grouping decK commands into a pipeline"],
+ "A Consumer Group is a collection of Consumers (a consumer can belong to one or more groups). Plugins can be scoped to the group, e.g. Gold = 1000 req/s and Silver = 100 req/s.",
+ ["cfg|What is a Consumer Group?","cfg|The Rate-Limiting Tier Use Case"]);
+
+Q("GW","s","With the Key Authentication plugin enabled, what happens when a request presents a key that matches no Consumer credential?",
+ ["*Kong automatically returns 401 before the request reaches the service","The request is forwarded to the service anonymously","Kong creates a new Consumer on the fly","Kong returns 200 with an empty body"],
+ "Kong validates the key on every request; no match means an automatic 401 before the request ever reaches your service. Keys can be sent as a header, query parameter or body value and are mapped to a Consumer.",
+ ["cfg|How Key Authentication Works","cfg|Key Authentication"]);
+
+Q("GW","s","How do fixed-window and sliding-window rate limiting differ?",
+ ["*Fixed windows use static time ranges and allow bursts at the start of each window; sliding windows use a moving time frame and give smoother traffic and better burst protection","Fixed windows give smoother traffic; sliding windows allow bursts at window boundaries","Fixed windows only work with Redis; sliding windows only work in memory","They are the same algorithm with different names"],
+ "Fixed window counters are tied to a static range (e.g. 0-60 seconds) and are simple but allow bursts at the start of each window. Sliding window calculates the rate over a moving timeframe and is the recommended approach for most use cases.",
+ ["cfg|Fixed vs. Sliding Windows","cfg|Rate Limiting"]);
+
+Q("GW","s","How can you see whether a response was served from the proxy cache?",
+ ["*Inspect the X-Cache-Status header (for example Hit, Miss, Refresh)","Check the Kong-Cache-Cookie in the browser","Query the Admin API /cache endpoint on the data plane","It cannot be seen; caching is opaque"],
+ "The caching plugin stores responses in memory or in a shared Redis cluster, keyed from request method, path and other parameters, and adds an X-Cache-Status header to show Hit/Miss/Refresh behavior.",
+ ["cfg|Cache Key and Status","cfg|Caching"]);
+
+Q("GW","s","Which statement correctly contrasts imperative and declarative configuration?",
+ ["*Imperative = step-by-step commands (GUI, raw API calls, cURL); Declarative = define the desired end state in a file and let a tool reconcile (decK, Terraform, Kubernetes YAML)","Imperative = defining desired state in YAML; Declarative = running cURL commands","Both are identical; the difference is only the programming language","Imperative tools keep Git history; declarative tools do not"],
+ "Declarative tools describe the end state and reconcile to it, which supports Git version control, audit trails and easy rollbacks. Imperative approaches have no built-in configuration history and are harder to audit and replicate.",
+ ["conf|Configuration Methods","conf|What is decK?"]);
+
+Q("GW","s","Why is the Konnect Admin API described as the 'single door' to the control plane?",
+ ["*All other configuration tools (GUI, decK, Terraform, kongctl, cURL) are clients of the Admin API, which enforces RBAC, validation and business logic","It is the only way to view analytics in the Konnect UI","It replaces the data plane proxy listener","It is only used by Kong employees"],
+ "Whichever tool you pick, the Admin API is the authoritative source for all Konnect configuration; the control plane sees one consistent interface. Even every action in the GUI becomes an Admin API call.",
+ ["conf|The Single Source of Truth","conf|Why It's The Backbone","https://developer.konghq.com/api/"]);
+
+Q("GW","s","How is access to the Konnect Admin API authenticated?",
+ ["*With Personal Access Tokens (PATs) or System Accounts, which carry the permissions of the user or system they were issued to","With anonymous requests restricted by IP only","With Kong Identity client credentials issued for each route","With a shared admin password stored in the data plane"],
+ "PATs and system account tokens inherit the permissions of their owner, which is what lets decK and Terraform act on your behalf within your permitted scope.",
+ ["conf|Authentication","https://developer.konghq.com/konnect-api/"]);
+
+Q("GW","s","Which decK command previews the differences between your local state file and the live Konnect configuration without applying them?",
+ ["*deck gateway diff","deck gateway sync","deck gateway reset","deck file openapi2kong"],
+ "diff shows what would change, sync applies the changes, ping checks connectivity, dump exports current state, validate checks config, reset wipes the target, and 'deck file openapi2kong' converts an OpenAPI spec to Kong declarative config.",
+ ["conf|decK Commands","conf|Example Workflow"]);
+
+Q("GW","s","Which decK command converts an OpenAPI specification into Kong declarative configuration?",
+ ["*deck file openapi2kong","deck gateway dump","deck file lint","deck gateway ping"],
+ "The 'deck file' group transforms files (openapi2kong, kong2tf, kong2kic, add-tags, lint, patch, merge, add-plugins...). The 'deck gateway' group manages gateway state (ping, validate, dump, diff, sync, reset, apply).",
+ ["conf|decK Commands"]);
+
+Q("GW","s","In the example decK CI/CD workflow, what is the human approval gate?",
+ ["*Reviewing the deck diff in a pull request and merging to main, which commits the artifact and fires the deploy workflow","Manually typing deck gateway reset before each deployment","Clicking Approve on the Developer Portal registration","An email from the identity provider"],
+ "A git push on the OpenAPI spec triggers a build (openapi2kong, merge plugins/consumers, add-tags, patch, validate, ping + diff). The PR reviewer inspects the diff, then merging commits the artifact and fires the deploy (check artifact, ping, sync, integration tests).",
+ ["conf|Example Workflow"]);
+
+Q("GW","s","What is the recommended role of the Konnect GUI according to the course?",
+ ["*Initial setup, exploration, prototyping and debugging, while decK handles gateway configuration as code at scale","It should be the only tool for production changes","It cannot be used with the Admin API","It is restricted to billing configuration"],
+ "The GUI visualizes relationships between services, routes and plugins and gives immediate feedback; under the hood every action translates to an Admin API call. For managing at scale, a declarative GitOps approach (decK) is essential. Access is integrated with your IdP via SSO.",
+ ["conf|Role in Development","conf|Key Takeaways"]);
+
+Q("GW","s","How do IdP groups relate to Konnect permissions when SSO is configured for the Konnect GUI?",
+ ["*User permissions and team assignments in the identity provider map to RBAC rules within Konnect","Konnect ignores IdP groups and requires manual role assignment for every login","SSO removes RBAC from the platform entirely","Only the Developer Portal supports SSO"],
+ "Access to the Konnect GUI is integrated with your organization's identity provider, giving secure SSO. User permissions and team assignments in the IdP map directly to RBAC rules inside Konnect, so access is governed centrally instead of by manually assigning roles to each person. SSO does not remove RBAC; it feeds it.",
+ ["conf|Secure Access via SSO"]);
+
+// ======================= AI GATEWAY (16) =======================
+Q("AI","s","What is the Kong AI Gateway?",
+ ["*A specialized control and data plane for proxying AI traffic between applications and AI services","A tool that trains foundation models inside Konnect","A billing engine that charges tax on LLM usage","A replacement for the Developer Portal"],
+ "AI Gateway is a specialized control and data plane for AI traffic. Without it each team must solve cross-cutting concerns (security, cost, governance) independently.",
+ ["ai|What is the Kong AI Gateway"]);
+
+Q("AI","s","Which is NOT one of the three pillars that make AI Gateways mission-critical in the course?",
+ ["*Edge content delivery (CDN)","Security & Compliance","Cost Control & Efficiency","Governance & Observability"],
+ "The pillars are Security & Compliance (data protection, access control, threat prevention, audit), Cost Control & Efficiency (token tracking, semantic caching, throttling, quotas, smart routing) and Governance & Observability (central control, policy enforcement, usage visibility).",
+ ["ai|Why AI Gateways Are Mission-Critical"]);
+
+Q("AI","s","What does the Universal API (AI Proxy) provide?",
+ ["*A single interface for routing requests to providers such as OpenAI, Azure, Gemini and Anthropic","A way to convert LLM responses into PDF","A private model training cluster","A tool that replaces API keys with passwords"],
+ "Connectivity & Routing is the first core function of the AI Gateway: the Universal API (AI Proxy) offers one consistent interface in front of many LLM vendors (OpenAI, Azure, Gemini, Anthropic and more), so applications do not need vendor-specific code and you can switch or combine providers behind the same contract. It is not a model-training tool and it is unrelated to PDF conversion or key management.",
+ ["ai|Core Functions of AI Gateway"]);
+
+Q("AI","m","Which TWO are specialized additions of an AI Gateway compared with a traditional API gateway? (Select TWO)",
+ ["*Token usage analytics","*Semantic routing and caching","Basic routing","Authentication/authorization","Load balancing between HTTP upstreams"],
+ "Traditional gateway capabilities: routing, load balancing, API security, rate limiting, authn/authz. AI Gateway specialized additions: prompt engineering controls, token usage analytics, context & session management, semantic routing & caching and a unified interface.",
+ ["ai|Traditional API Gateway vs. AI Gateway Capabilities"]);
+
+Q("AI","s","What is the purpose of semantic caching in the AI Gateway?",
+ ["*It reuses responses for semantically similar prompts to cut latency and costs","It encrypts prompts with a private key","It translates prompts between human languages","It stores API keys in the data plane"],
+ "Semantic caching is listed under Performance and under cost control. Reusing responses reduces calls to the LLM provider, saving both time and tokens.",
+ ["ai|Core Functions of AI Gateway","ai|Why AI Gateways Are Mission-Critical"]);
+
+Q("AI","s","Approximately how many enterprise-grade policies does the AI Gateway offer across its categories?",
+ ["*About 90","About 9","About 900","Exactly 25"],
+ "The policies slide states there are approximately 90 enterprise-grade policies across categories such as analytics & monitoring, authentication, cost & context management, logging, monetization, prompt engineering, security and traffic control.",
+ ["ai|AI Gateway Policies","https://developer.konghq.com/ai-gateway/policies"]);
+
+Q("AI","s","In the AI Gateway data model, what is a Provider?",
+ ["*The LLM vendor you connect to, such as Anthropic, OpenAI or Bedrock","The specific model exposed from the vendor","A rule applied to traffic, such as PII redaction","The identity of the calling client"],
+ "Provider = the LLM vendor; Model = the specific model exposed from that provider (e.g. claude-sonnet-4-6, gpt-4o); Policy = the rule applied to traffic through that model (rate limiting, PII redaction, semantic caching).",
+ ["ai|The Kong Gateway Basics","ai|Providers"]);
+
+Q("AI","s","What does llm_format control in the AI Gateway multi-provider abstraction?",
+ ["*The request and response shape presented to clients: openai by default, or native anthropic/gemini","The pricing tier of the LLM","The encryption algorithm for provider keys","Which data plane node serves the request"],
+ "llm_format gives a consistent request/response shape. Each target declares its own provider and model so one route can serve many providers behind a single contract.",
+ ["ai|Multi-Provider Abstraction"]);
+
+Q("AI","s","What does route_type do in the AI Gateway configuration?",
+ ["*It pins a target to a specific capability such as chat, embeddings or speech audio","It sets the HTTP method for the route","It selects the load balancing algorithm","It defines which consumer group owns the route"],
+ "route_type pins the target to a capability; genai_category validates that the selected route type matches the kind of traffic intended for that route.",
+ ["ai|Multi-Provider Abstraction"]);
+
+Q("AI","s","Which AI Gateway load balancing algorithm routes requests based on measured token count or cost?",
+ ["*Lowest-usage","Lowest-latency","Round-robin","Consistent-hashing"],
+ "Supported algorithms: round-robin (weighted), consistent-hashing (hash a header for sticky sessions), least-connections, lowest-usage (token count or cost), lowest-latency, semantic (match prompt meaning to best-fit model) and priority (top-priority group first, fall back on failure).",
+ ["ai|Routing Capabilities"]);
+
+Q("AI","s","Which settings implement a circuit breaker that temporarily removes an unhealthy AI target from rotation?",
+ ["*max_fails and fail_timeout","failover_criteria and llm_format","genai_category and route_type","retries and read timeout"],
+ "Failover and reliability: failover_criteria defines which outcomes trigger a retry on the next target; max_fails + fail_timeout form the circuit breaker; retries and per-target connect/write/read timeouts bound how long Kong waits.",
+ ["ai|Failover and Reliability"]);
+
+Q("AI","s","Which statement describes Kong's MCP Gateway capabilities?",
+ ["*Discover MCP servers through the Konnect registry, enforce authentication (OIDC / Key Auth) and per-consumer ACLs, and secure, govern and observe MCP traffic centrally","It converts MCP servers into SQL databases","It only supports unauthenticated public MCP servers","It requires every MCP server to be rewritten as a Kong plugin"],
+ "The AI Gateway acts as an MCP traffic gateway: it exposes structured tools and context to downstream LLMs and agents, lets you discover many MCP servers through the Konnect registry, enforces authentication (OpenID Connect or Key Auth) plus per-consumer ACLs on every server, and secures, governs and observes the traffic centrally. MCP servers do not need to be rewritten as plugins, and unauthenticated access is exactly what the gateway is meant to prevent.",
+ ["ai|The Kong MCP Gateway Basics","ai|MCP Servers"]);
+
+Q("AI","s","What do AI Gateway 'Agents' entities manage?",
+ ["*Agent-to-agent (A2A) endpoints and inter-agent traffic, secured, governed and observed","Physical load balancers","Billing profiles for customers","Developer Portal registrations"],
+ "Agents in AI Gateway manage agent-to-agent (A2A) endpoints and inter-agent traffic, with full support for the A2A protocol, and secure, govern and observe every active agent-to-agent call. The REST API example in the deck (GET /v3/ai-gateway/agents) returns an agent such as 'kongair-concierge' of type 'a2a'. Models and Providers handle LLM traffic; Agents handle agent traffic; MCP Servers expose tools.",
+ ["ai|Agents","ai|AI Gateway Configuration"]);
+
+Q("AI","s","Which tool is the declarative CLI shown for configuring the AI Gateway?",
+ ["*kongctl","deck gateway sync only","kubectl exec","terraform destroy"],
+ "AI Gateway supports three configuration workflows: the kongctl declarative CLI (YAML in source control), the Konnect UI and the REST API (for example GET /v3/ai-gateway/agents).",
+ ["ai|AI Gateway Configuration"]);
+
+Q("AI","s","Where should LLM provider API keys be stored so they stay out of plaintext in plugin and model configuration?",
+ ["*In Vaults, backed by the Konnect Config Store","In the route's path field","In consumer usernames","In the Developer Portal markdown pages"],
+ "The Vaults entity provides secure storage for secrets that AI Gateway configuration references, most commonly LLM provider API keys. It keeps credentials out of plugin and model configuration in plaintext and is backed by the Konnect Config Store. Do not confuse it with Certificates, which hold the mTLS certificates data plane nodes use to authenticate to the control plane.",
+ ["ai|Vaults"]);
+
+Q("AI","s","How do AI Gateway Consumers relate to Kong Gateway consumers?",
+ ["*They reuse the Consumer, Consumer Group and Credential model from Kong Gateway, used to attribute LLM traffic, apply per-consumer rate limits and gate MCP tool access with ACLs","They are a separate concept with no groups or credentials","They only exist for billing","They are the LLM models themselves"],
+ "AI Gateway reuses the Consumer, Consumer Group and Credential model inherited directly from Kong Gateway. Consumers are client identities that call the AI Gateway and are used to attribute LLM traffic, apply per-consumer rate limits and securely gate MCP tool access via ACLs. Because it is the same model, anything you know about API Gateway consumers carries over.",
+ ["ai|Consumers"]);
+
+// ======================= EVENT GATEWAY (10) =======================
+Q("EG","s","What is Kong Event Gateway?",
+ ["*A Kafka proxy that sits between Kafka clients and backend Kafka clusters, extended through policies","A REST API gateway for HTTP microservices","A message broker that replaces Kafka","A billing tool for event data"],
+ "Kong Event Gateway is a lightweight, cloud-native event streaming proxy that runs in front of any Kafka cluster for controlled, secure client access, managed through Konnect control planes and data plane nodes.",
+ ["https://developer.konghq.com/event-gateway/","https://developer.konghq.com/index/event-gateway/"]);
+
+Q("EG","s","In Event Gateway, what is a backend cluster (and what Kong API Gateway entity is it similar to)?",
+ ["*The target Kafka cluster proxied by the gateway; similar to a Gateway Service","The client application; similar to a Consumer","A matching rule over HTTP paths; similar to a Route","A token issuer; similar to an auth server"],
+ "Backend clusters abstract the connection details (credentials, TLS verification, metadata refresh) for the real Kafka cluster. Multiple backend clusters can be proxied by the same Event Gateway.",
+ ["https://developer.konghq.com/event-gateway/architecture/","https://developer.konghq.com/event-gateway/entities/backend-cluster/"]);
+
+Q("EG","s","What is a virtual cluster in Kong Event Gateway?",
+ ["*The primary connection point for Kafka clients, exposing a modified view of the backend cluster and carrying policies; similar to a Route but without HTTP semantics","A physical Kafka broker you must provision per team","A Konnect control plane group","A database used to store consumer credentials"],
+ "Virtual clusters are the primary way clients interact with the proxy. Policies on them can control which topics are exposed to which clients, transform or validate messages and more.",
+ ["https://developer.konghq.com/event-gateway/entities/virtual-cluster/","https://developer.konghq.com/event-gateway/architecture/"]);
+
+Q("EG","s","What business benefit do virtual clusters provide for Kafka infrastructure?",
+ ["*Logical isolation on shared infrastructure, reducing the need to maintain multiple physical Kafka clusters for environment or team separation","Automatic conversion of Kafka to REST","Elimination of the need for any Kafka cluster","Mandatory duplication of every topic per client"],
+ "Through logical isolation virtual clusters help organizations reduce Kafka infrastructure costs, giving dedicated-environment benefits without multiplying cluster footprint.",
+ ["https://developer.konghq.com/event-gateway/entities/virtual-cluster/"]);
+
+Q("EG","s","What is the role of a listener in Event Gateway?",
+ ["*It is the network interface for Kafka client connections over TCP, and routes connections to a virtual cluster based on listener policies","It stores topic data","It generates OpenAPI documentation","It signs invoices"],
+ "Listeners represent the network interface (a TCP socket) for Kafka client connections. They accept the connection first and then route it to a virtual cluster according to conditions defined in listener policies (for example forward_to_virtual_cluster). The listener itself does not store topic data, and it is not an HTTP concept: Event Gateway proxies the Kafka protocol.",
+ ["https://developer.konghq.com/event-gateway/entities/listener/"]);
+
+Q("EG","s","Listener policies operate on which type of traffic?",
+ ["*Layer 4 TCP traffic, for example enforcing TLS, selecting a certificate or forwarding to a virtual cluster","Layer 7 HTTP bodies only","Billing events","Developer portal sign-ups"],
+ "Listener policies apply to layer 4 TCP traffic on listeners. Virtual cluster policies, in contrast, modify Kafka protocol traffic (headers, encryption, schema validation) and break down into cluster, consume and produce policies.",
+ ["https://developer.konghq.com/event-gateway/entities/policy/"]);
+
+Q("EG","s","Virtual cluster policies are further grouped into which three kinds?",
+ ["*Cluster, consume and produce policies","Route, service and plugin policies","Global, consumer and group policies","Metering, rating and invoice policies"],
+ "Virtual cluster policies are transformation and validation policies applied to Kafka messages passing through a virtual cluster, and they break down into cluster, consume and produce policies (for example modifying headers, encrypting or decrypting records, validating schemas, or controlling which topics a client can see). Route/service/plugin and consumer/group terminology belongs to the API Gateway, not to Event Gateway.",
+ ["https://developer.konghq.com/event-gateway/architecture/"]);
+
+Q("EG","s","The forward_to_virtual_cluster listener policy can route clients using which methods?",
+ ["*Port mapping (suited to testing and demos) or SNI routing","Only URL path matching","Only HTTP headers","Only DNS round robin to the control plane"],
+ "The docs describe port mapping for testing and demo environments and SNI routing (for example with a shared suffix) for forwarding connections to virtual clusters.",
+ ["https://developer.konghq.com/event-gateway/policies/forward-to-virtual-cluster/"]);
+
+Q("EG","s","Which specification format is used to publish documentation for event-driven APIs in the Konnect Developer Portal?",
+ ["*AsyncAPI","OpenAPI only","GraphQL SDL only","WSDL"],
+ "Portal documentation is spec-driven: OpenAPI for REST and AsyncAPI for event-driven APIs, augmented with Markdown. Kong's renderer supports OpenAPI 3.x and AsyncAPI.",
+ ["dp|Specification-Driven Documentation"]);
+
+Q("EG","s","Which statement about Kong Identity relates to the Event Gateway?",
+ ["*Kong Identity centralizes identities across Gateway, Event Gateway and Developer Portal","Kong Identity only works with the Developer Portal","Kong Identity replaces Kafka ACLs on the broker","Kong Identity is only for human logins"],
+ "The Kong Identity architecture overview lists four pillars: centralize identities across Gateway, Event Gateway and Dev Portal; attach metadata to drive dynamic gateway behavior; OAuth 2.0 authorization for APIs and MCP servers; and authenticate clients via OIDC, API keys or credentials. It is therefore not limited to the portal, and it issues tokens for machine-to-machine access rather than replacing broker-level Kafka ACLs.",
+ ["id|Introducing Kong Identity"]);
+
+// ======================= IDENTITY (10) =======================
+Q("ID","s","What is Kong Identity built for?",
+ ["*Machine-to-machine authentication and authorization using OAuth 2.0 with OpenID Connect","Human consumer logins to a mobile app","Replacing the Admin API","Storing LLM provider keys"],
+ "Kong Identity lets you use Konnect to generate, authenticate and authorize API access; it creates authorization servers per Konnect region, issues and validates OAuth 2.0 tokens and adds secure authentication to Kong Gateway APIs.",
+ ["id|What is Kong Identity?","https://developer.konghq.com/identity"]);
+
+Q("ID","s","How are authorization servers scoped in Kong Identity?",
+ ["*Unique per organization and region; the course recommends one per environment","One global server shared by all organizations","One per route","One per consumer"],
+ "An authorization server issues OAuth 2.0 and OpenID Connect tokens and is unique per organization and per Konnect region; the course recommends using one per environment (for example dev, staging, production) so that scopes, claims and clients stay isolated. It is not global, and it is not created per route or per consumer.",
+ ["id|Core concepts"]);
+
+Q("ID","s","In Kong Identity, what are scopes?",
+ ["*They define what a client is allowed to access","The machines that request tokens","Optional token metadata such as roles or tags","The server that issues tokens"],
+ "Auth server = issues tokens; Clients = machines requesting tokens (microservices, mobile apps, automation scripts); Scopes = what a client may access; Claims = optional token metadata passed to upstream services.",
+ ["id|Core concepts"]);
+
+Q("ID","s","What are claims in Kong Identity?",
+ ["*Optional token metadata, such as roles or tags, passed to upstream services","Passwords for human users","Invoice line items","Gateway routes"],
+ "Claims are optional token metadata, such as roles or tags, that are passed to upstream services and can drive dynamic gateway behavior. Contrast: scopes define what a client may access, clients are the machines requesting tokens (microservices, mobile apps, automation scripts), and the auth server is what issues the tokens.",
+ ["id|Core concepts","id|Introducing Kong Identity"]);
+
+Q("ID","s","In the client credentials flow, what does the client send to Kong Identity in the first step?",
+ ["*Its client ID, secret and requested scope","The user's password and MFA code","An invoice number","An API product ID"],
+ "Step 1: client requests a token using client ID, secret and scope. Step 2: Kong Identity validates and returns an access token, granted scope and expiry. Step 3: client calls the API through Kong Gateway with the token. Step 4: Gateway validates the token with Kong Identity and returns the resource.",
+ ["id|How authentication works"]);
+
+Q("ID","s","Which sequence matches the client credentials flow?",
+ ["*Client requests token -> Kong Identity returns access token -> Client calls API via Gateway with the token -> Gateway validates the token with Kong Identity","Client calls API -> Gateway issues token -> Kong Identity forwards request -> API responds","Gateway requests token on behalf of the user's browser -> user types password -> token returned","Client creates an auth server -> deletes the client -> returns invoice"],
+ "The client credentials flow has four steps: (1) the client requests a token from Kong Identity with client ID, secret and scope; (2) Kong Identity validates and returns an access token, granted scope and expiry; (3) the client calls the API through Kong Gateway presenting the token; (4) the Gateway validates the token with Kong Identity and then returns the resource. No end-user password is involved because the flow is for machine-to-machine access.",
+ ["id|How authentication works"]);
+
+Q("ID","s","Which Gateway plugin attaches Kong Identity tokens to requests sent to upstream services?",
+ ["*Upstream OAuth","OpenID Connect","OAuth 2.0 Introspection","Key Authentication"],
+ "Kong Identity issues and validates tokens; a Gateway plugin enforces them. OpenID Connect validates tokens at the gateway, OAuth 2.0 Introspection checks tokens against the auth server to confirm they are active, and Upstream OAuth attaches tokens to upstream requests.",
+ ["id|Plugins and where it fits"]);
+
+Q("ID","s","Which plugin checks tokens against the authorization server to confirm they are still active?",
+ ["*OAuth 2.0 Introspection","Upstream OAuth","Rate Limiting","Proxy Cache"],
+ "OAuth 2.0 Introspection calls the authorization server to confirm a token is still active. The OpenID Connect plugin validates tokens at the gateway before requests reach the API, and Upstream OAuth attaches Kong Identity tokens to requests sent upstream. Remember the division of labor: Kong Identity issues and validates tokens, a Gateway plugin enforces them at runtime.",
+ ["id|Plugins and where it fits"]);
+
+Q("ID","s","What is the recommended getting-started sequence for Kong Identity?",
+ ["*Create an auth server, add a scope and a claim, then create a client to obtain its client ID and secret","Create a client, delete the scope, then publish the portal","Create a consumer, add a rate limit, then sync with decK","Create a meter, then a plan, then a subscription"],
+ "The getting-started path is: create an auth server, add a scope and a claim, then create a client to obtain its client ID and secret. The client then uses those credentials in the client credentials flow, and a Gateway plugin (OIDC, OAuth 2.0 Introspection or Upstream OAuth) enforces the token. Full docs are at developer.konghq.com/identity.",
+ ["id|Summary and next steps","https://developer.konghq.com/identity"]);
+
+Q("ID","s","Which four value pillars does Kong Identity highlight?",
+ ["*Centralize identities, attach metadata, OAuth 2.0 authorization (APIs and MCP servers), authenticate clients via OIDC/API keys/credentials","Metering, rating, invoicing and tax","Scorecards, integrations, mapping and discovery","Explorer, Debugger, Dashboards and AI observability"],
+ "The architecture overview lists: Centralize Identities, Attach Metadata, OAuth 2.0 Authorization and Authenticate Clients. The other options belong to Metering & Billing, Catalog and Observability.",
+ ["id|Introducing Kong Identity"]);
+
+// ======================= DEVELOPER PORTAL (10) =======================
+Q("DP","s","Which problem does the Developer Portal primarily solve?",
+ ["*Manual, friction-heavy API onboarding: emailing platform teams, hand-provisioned credentials and scattered docs","Slow TLS handshakes","Kafka partition rebalancing","LLM hallucinations"],
+ "The old way relied on emailing platform teams, manually provisioned and shared credentials, and scattered or missing documentation. The Developer Portal replaces this with central API discovery, self-service registration for apps and credentials, and interactive docs co-located with each API, which speeds adoption and relieves platform teams.",
+ ["dp|API Onboarding: Before and After"]);
+
+Q("DP","s","Which is NOT listed as a consequence of manual API onboarding?",
+ ["*Lower cloud storage costs","Slower API adoption and duplicated effort","Overwhelmed platform teams","Inconsistent developer experience"],
+ "Manual onboarding slows adoption, overwhelms platform teams (manual credentials do not scale) and creates inconsistent onboarding/docs/auth across APIs.",
+ ["dp|Consequences of Manual Onboarding"]);
+
+Q("DP","s","What does the mindset 'APIs are Products' imply for the Developer Portal?",
+ ["*The portal acts as a storefront enabling discovery, evaluation and consumption of APIs as business assets","APIs should be hidden from developers","Portals are only for internal logging","Every API must be billed immediately"],
+ "'APIs are Products' means your APIs need a storefront just like any other product. The Developer Portal is that storefront, enabling discovery, evaluation and consumption, and shifts the mindset from APIs as technical endpoints to APIs as valuable, consumable business assets. It is about discoverability and self-service, not about hiding APIs or forcing immediate billing.",
+ ["dp|APIs are Products"]);
+
+Q("DP","s","Which pairing of portal type, audience and authentication is correct per the course?",
+ ["*Private = employees with SSO (e.g. Azure Entra ID); Partner = B2B partners with approval workflow; Public = open community with self-service sign-up","Private = open community; Partner = employees; Public = B2B","Private = B2B with approval; Partner = SSO; Public = employees","All portals require manual approval only"],
+ "Private portals focus on API discovery and reuse; partner portals on controlled integrations; public portals on APIs as a product (loyalty, flight status).",
+ ["dp|Developer Portal Use Cases"]);
+
+Q("DP","s","Which specifications are used to publish APIs in the Developer Portal?",
+ ["*OpenAPI for REST and AsyncAPI for event-driven APIs, optionally augmented with Markdown","Only Postman collections","Only WSDL files","Only Protobuf"],
+ "APIs are published from OpenAPI (REST) or AsyncAPI (event-driven) specifications, which are the source of truth for the API contract and can be augmented with Markdown for tutorials and guides. Kong's custom renderer for OpenAPI 3.x and AsyncAPI shows a clean three-column layout whose styling matches the rest of the portal. WSDL, Protobuf and Postman collections are not the documented sources.",
+ ["dp|Specification-Driven Documentation"]);
+
+Q("DP","s","What does the interactive 'Try It' feature enable?",
+ ["*Developers can execute API calls directly from documentation pages for immediate testing","It lets the platform team restart data planes","It exports invoices","It rotates TLS certificates"],
+ "The interactive 'Try It' feature lets developers execute API calls directly from the documentation pages, for immediate testing and validation of endpoints. This dramatically reduces the time from discovery to first successful API call. It has nothing to do with restarting data planes, issuing invoices or certificate rotation.",
+ ["dp|Interactive 'Try It' Feature"]);
+
+Q("DP","s","For sensitive or partner-facing APIs, which developer onboarding option provides a governance checkpoint?",
+ ["*Manual review (approval workflow)","Auto-approval","No registration","Anonymous API keys"],
+ "Auto-approval gives instant credentials for low-risk internal or public APIs; manual review lets the platform team evaluate and approve/deny requests for sensitive or partner APIs.",
+ ["dp|Approval Workflow Options"]);
+
+Q("DP","s","What can developers do themselves with their application credentials in the portal?",
+ ["*View, rotate and revoke them without platform team involvement","Only view them","Only the platform team can rotate them","Credentials cannot be revoked"],
+ "Developers can manage their own application credentials from their dashboard: view, rotate and revoke them without involving the platform team. This self-service capability reduces operational load on platform teams (one of the problems the portal exists to solve) and empowers developers.",
+ ["dp|Developer Credential Management"]);
+
+Q("DP","m","Which TWO controls can the portal use to enforce security compliance at sign-up? (Select TWO)",
+ ["*Email verification for new developers","*Requiring login via SSO through an identity provider","Disabling HTTPS","Publishing credentials on the home page","Allowing shared accounts"],
+ "The portal can enforce email verification for new developer sign-ups and can require developers to log in through SSO with an identity provider. Together these help ensure only legitimate, verified users register and access your APIs. Publishing credentials publicly, shared accounts or disabling HTTPS would weaken, not enforce, security compliance.",
+ ["dp|Enforcing Security Compliance"]);
+
+Q("DP","s","Which discoverability features does the portal provide?",
+ ["*Fuzzy search across operations, schemas and Markdown plus multi-language code generation","Only static HTML pages","Only browser bookmarks","Only email newsletters"],
+ "Enhanced discoverability in the portal means fuzzy search across all API operations, schemas and Markdown documentation, plus multi-language code generation for copy-and-paste snippets. These features help developers find what they need quickly and start integrating faster.",
+ ["dp|Enhanced Discoverability"]);
+
+// ======================= CATALOG (6) =======================
+Q("CT","s","What is the Konnect Service Catalog?",
+ ["*A centralized catalog of the services running in your organization, including dependencies, code repositories, CI/CD pipelines and gateway/mesh mappings","A billing catalog of plans and rate cards","A list of LLM models only","A marketplace for third-party plugins"],
+ "Service Catalog gives a central view of services: upstream/downstream dependencies, associated repositories and pipelines, and API gateway and service mesh mappings. Do not confuse it with the Metering & Billing 'product catalog' of features, rate cards and plans.",
+ ["https://developer.konghq.com/service-catalog","mb|UI Walkthrough: Product Catalog Menu"]);
+
+Q("CT","s","What does a Catalog service represent?",
+ ["*A collection of one or more resources from integrations; typically a unit of software owned by a single team that exposes APIs","A single HTTP route","A Kafka topic","A billing invoice"],
+ "Catalog services let you see all resources in your organization and which teams or people own them. A Gateway Service can be linked to a Catalog service, which can then be associated with an API product.",
+ ["https://developer.konghq.com/catalog/services/","https://developer.konghq.com/service-catalog"]);
+
+Q("CT","m","Which TWO are examples of third-party integrations the Catalog can connect to a Catalog service? (Select TWO)",
+ ["*PagerDuty","*Datadog","Stripe Tax","A DNS registrar","Excel macros"],
+ "Catalog integrations include Datadog, PagerDuty, Slack, SonarQube, Dynatrace, AWS API Gateway, SwaggerHub, Traceable and others. Stripe Tax is a Metering & Billing integration, not a Catalog one.",
+ ["https://developer.konghq.com/catalog/integrations/","https://developer.konghq.com/service-catalog/integrations"]);
+
+Q("CT","s","What do enabled Catalog integrations allow you to do?",
+ ["*Discover resources from connected systems, create services from existing resources and view key events","Only export invoices","Only create Kafka topics","Only rotate PATs"],
+ "Integrations are applications, either Konnect-internal or external, that extend the Catalog. When enabled they let you discover resources from connected systems, create new Catalog services based on existing resources and view key events associated with the integration. Installing and authorizing them requires the Integration Admin role. Billing exports and Kafka topic creation are not what Catalog integrations do.",
+ ["https://developer.konghq.com/service-catalog/integrations"]);
+
+Q("CT","s","What is the purpose of scorecards in the Catalog?",
+ ["*To monitor services for compliance with Kong-recommended and industry-defined best practices","To calculate invoice totals","To score LLM answers","To rank developers by usage"],
+ "Scorecards in the Catalog let platform teams monitor services for compliance with Kong-recommended and industry-defined best practices, so you can quickly identify services out of line with organizational standards. They are a governance feature of the Service Catalog, not a billing, LLM-evaluation or developer-ranking tool.",
+ ["https://developer.konghq.com/index/service-catalog"]);
+
+Q("CT","s","Which Konnect role is required to install and authorize Catalog integrations?",
+ ["*Integration Admin","Metering Viewer","Dev Portal Viewer","Analytics Viewer"],
+ "The how-to guides for integrations such as PagerDuty, SonarQube and Traceable state the Integration Admin role is needed to install and authorize them.",
+ ["https://developer.konghq.com/how-to/install-and-map-traceable-resources/"]);
+
+// ======================= METERING & BILLING (12) =======================
+Q("MB","s","Why is metering described as 'not observability'?",
+ ["*Observability may sample, compress or drop data, but metering must be exact, immutable and fully auditable","Metering can drop data, but observability cannot","They are identical","Metering is only for debugging"],
+ "Telemetry, tracing and analytics are directionally accurate; metering answers 'what counts?' and maps to economic value and billing, so it may not drop data.",
+ ["mb|Metering Is Not Observability"]);
+
+Q("MB","m","Which TWO activities does Konnect Metering & Billing handle natively? (Select TWO)",
+ ["*Rating usage against prices and generating invoices","*Usage metering, product catalog, subscriptions and entitlements","Calculating sales tax","Taking payments","Delivering invoices to customers"],
+ "Tax, payment and invoice delivery go to your finance stack (Stripe, an ERP, Avalara, NetSuite...). Konnect is also not a FinOps platform and does not optimize your cloud spend.",
+ ["mb|What Konnect Does, and Does Not Do"]);
+
+Q("MB","s","Which ordering of the metering-to-billing pipeline is correct?",
+ ["*Usage event -> Meter -> Aggregated usage -> Rating vs rate cards -> Credits & discounts -> Invoice (then external tax, delivery & payment)","Invoice -> Meter -> Event -> Rating","Meter -> Event -> Invoice -> Aggregation","Credits -> Events -> Meters -> Tax"],
+ "The six native stages are: usage event (a raw fact about a subject at a time), meter (rules turning events into a number), aggregated usage (per subject, per window), rating against rate cards, credits and discounts (adjustments before anything is charged) and the invoice (the immutable record of what is owed). Tax calculation, invoice delivery and payment are the external dashed stage handled by systems like Stripe, Avalara or an ERP.",
+ ["mb|The Pipeline"]);
+
+Q("MB","s","How do Consumer, Subject and Customer relate?",
+ ["*A Consumer makes API requests, the Subject is the identity attached to the metering event, and a Customer receives the consolidated invoice; one customer can collect usage from many subjects","Consumer, subject and customer are synonyms","A subject is always the consumer's username","A customer can only have one subject"],
+ "Do not assume the subject is the Consumer username: read the real value from the events API before wiring. Example: acme-dev, acme-staging and acme-prod subjects roll up to Customer Acme Corp.",
+ ["mb|Consumer, Subject, Customer","mb|Attributing Usage"]);
+
+Q("MB","s","Which statement about a meter's key is correct?",
+ ["*It is a stable identifier that cannot be changed","It can be edited at any time","It is the display name","It is the aggregation type"],
+ "Meter properties: name (UI display), key (stable, immutable), event_type, aggregation (how events are combined) and dimensions (JSONPath expressions for grouping). Metering is built on CloudEvents v1.0.",
+ ["mb|What is a Meter?","https://cloudevents.io/"]);
+
+Q("MB","s","Which are the Kong-native metering event types?",
+ ["*kong.api_request and kong.llm_request","kong.invoice and kong.tax","kong.portal_login and kong.deploy","kong.trace and kong.span"],
+ "API requests arrive as kong.api_request and AI Gateway LLM calls as kong.llm_request, emitted natively with no application code. Metering accepts any CloudEvents JSON.",
+ ["mb|Kong-Native Event Types","mb|Metering & Billing with AI Gateway"]);
+
+Q("MB","s","How does Metering & Billing prevent retry storms from double-billing a customer?",
+ ["*Events are unique by id and source; sending the same pair twice is processed once","Events are deleted after 24 hours","Customers must approve each event manually","The Gateway blocks all retries"],
+ "Events are unique by their id and source. Sending the same id/source pair twice results in it being processed only once, which protects against retry storms double-billing a customer. This is also why events must carry stable ids: the CloudEvents id plus source pair is the deduplication key.",
+ ["mb|Deduplication and Retention"]);
+
+Q("MB","s","How long are metering events retained, and how can this be extended?",
+ ["*Two years; extension requires a request to Kong Support","Thirty days; self-service setting","Ten years; fixed","Forever; delete manually"],
+ "Metering events are retained natively for a standard two-year window. You cannot change the retention period yourself; to extend it you raise a request with Kong Support. Remember this as a 'two years, Support-only extension' fact.",
+ ["mb|Deduplication and Retention"]);
+
+Q("MB","s","In the product catalog, which statement is correct?",
+ ["*A meter measures, a feature is what you sell, a rate card states price and entitlement, and a plan is a bundle of rate cards","A plan measures usage and a meter bundles rate cards","A rate card is a bundle of plans","A feature is the customer's name"],
+ "Features are customer-facing and become invoice line items. Rate cards carry pricing model, entitlement and billing cadence for one feature; a rate card without a feature can only hold a flat fee and grants no entitlement.",
+ ["mb|Feature, Rate Card, Plan","mb|Rate Cards"]);
+
+Q("MB","s","Which statement about 'Free' vs '$0' is correct?",
+ ["*The Free pricing model generates no invoice and needs no payment method, whereas an explicit $0 rate card goes through the normal invoice flow and requires a payment method","Free and $0 behave identically","$0 produces no invoice","Free requires a card"],
+ "To get a $0 tier that still produces an invoice, price it normally and apply a 100% discount. Other pricing models: flat fee, usage-based, tiered, package and dynamic.",
+ ["mb|Free Is Not the Same as Zero","mb|Pricing Models"]);
+
+Q("MB","s","A customer reaches 120% of their metered entitlement. What does Konnect do at the Gateway?",
+ ["*Nothing automatically; Konnect tracks balances in real time but does not block traffic (the plugin only meters), so enforcement is up to you","It blocks all requests immediately","It sends a 429 automatically","It deletes the consumer"],
+ "'Enforce limits' in the overview means tracking quotas, not blocking requests. A soft limit (optional, off by default) lets service continue after the balance hits zero.",
+ ["mb|Enforcement Is Not Automatic","mb|Metered Entitlements in Practice"]);
+
+Q("MB","s","Which flow describes how the concepts relate?",
+ ["*Events are ingested, aggregated by meters, measured against features, governed by plans and activated for a consumer via a subscription","Plans create events which create meters","Subscriptions create meters then features","Invoices create plans"],
+ "Events are raw usage data sent via the API; meters aggregate events (e.g. requests per customer); features are what you price or govern (e.g. 'API Requests'); plans bundle features and pricing through rate cards; subscriptions link a customer or consumer to a plan, which activates billing and entitlement tracking. In plain English: events are ingested, aggregated by meters, measured against features, governed by plans and activated for a consumer via a subscription.",
+ ["mb|How they Relate"]);
+
+// ======================= OBSERVABILITY (8) =======================
+Q("OB","s","How do observability and monitoring differ?",
+ ["*Monitoring tells you what has gone wrong; observability (a superset) helps you understand why using metrics, logs and traces","Monitoring explains why; observability only raises alerts","They are the same","Observability is only for billing"],
+ "Example: an alert that latency exceeded 500 ms is monitoring; using metrics, logs and traces to find whether latency comes from Kong, a plugin, the network or the upstream is observability.",
+ ["ob|The difference between Observability and Monitoring"]);
+
+Q("OB","m","Which TWO plugins provide tracing data in Konnect? (Select TWO)",
+ ["*Zipkin","*OpenTelemetry","Prometheus","StatsD","Key Authentication"],
+ "The three pillars map to plugins as follows. Metrics: Prometheus, OpenTelemetry and Datadog (surfaced in Konnect Observability). Logs: HTTP, File, StatsD, Loggly, Syslog, UDP, TCP, Kafka Log, Splunk and OTel (Konnect Debugger). Traces: Zipkin and OpenTelemetry (Konnect Debugger). Prometheus and StatsD are metrics/log transports, and Key Authentication is an authentication plugin.",
+ ["ob|The pillars of Observability"]);
+
+Q("OB","s","Which Konnect Observability component provides deep request traces with spans, logs and payloads?",
+ ["*Debugger","Explorer","Dashboards","Metering"],
+ "Explorer = real-time analytics, metrics and drill-down; Debugger = deep request traces; AI Observability = LLM cost and usage; Dashboards = curated views.",
+ ["ob|The Konnect Observability Stack"]);
+
+Q("OB","s","What is Konnect Explorer used for?",
+ ["*Real-time analytics with metrics and drill-down","Creating invoices","Issuing OAuth tokens","Writing decK files"],
+ "Konnect Explorer provides real-time analytics: metrics with drill-down so you can slice traffic by dimensions such as service, route, consumer or status. Compare with Debugger (deep request traces with spans, logs and payloads), AI Observability (LLM cost and usage) and Dashboards (curated views). Explorer does not issue tokens, create invoices or manage decK files.",
+ ["ob|The Konnect Observability Stack"]);
+
+Q("OB","s","What does AI Observability track?",
+ ["*LLM cost and usage across 20+ AI dimensions","Kafka lag only","Developer sign-ups","Tax rates"],
+ "AI Observability reports on LLM cost and usage across 20+ AI dimensions, giving visibility into token consumption and spend for AI traffic. It is distinct from Metering & Billing, which turns usage into invoices, and from Explorer, which covers general API analytics. The deck's summary groups Explorer, Debugger and LLM reporting as the insights for traditional and AI traffic.",
+ ["ob|The Konnect Observability Stack"]);
+
+Q("OB","s","What do Konnect Dashboards offer?",
+ ["*Curated views with RBAC and dashboards-as-code","Raw packet captures","Only email reports","Invoice PDFs"],
+ "Dashboards provide curated views with RBAC and dashboards-as-code, so teams can share consistent views of traffic and health and manage them programmatically. They are one of the four parts of the Konnect Observability stack (Explorer, Debugger, AI Observability, Dashboards) and are fed by telemetry from Kong Gateway data planes.",
+ ["ob|The Konnect Observability Stack"]);
+
+Q("OB","s","What is OpenTelemetry?",
+ ["*An open, vendor-neutral standard for collecting metrics, traces and logs, using the OTLP wire format","A Kong-only proprietary agent","A billing standard","A Kafka protocol"],
+ "OpenTelemetry is an open standard for collecting telemetry from your systems. It covers the three signals (metrics, traces and logs), is vendor-neutral so data can go to any compatible backend, and uses a common wire format (OTLP) so tools interoperate. It is not Kong-proprietary and it is not a billing or Kafka protocol.",
+ ["ob|What is OpenTelemetry"]);
+
+Q("OB","s","In the OpenTelemetry flow with Kong, what is the correct order?",
+ ["*Kong Gateway -> OTel plugin -> OTel Collector (route, filter, batch) -> Backend such as Jaeger, Grafana or Dynatrace","Backend -> Collector -> Kong","Kong -> Backend -> Collector -> plugin","Plugin -> Kong -> Collector"],
+ "With the OpenTelemetry plugin, Kong Gateway request traffic generates metrics, traces and logs that the OTel plugin sends to an OTel Collector, which routes, filters and batches them to a backend such as Jaeger, Grafana or Dynatrace. The OTel plugin is a good candidate for a global plugin so every request is observed.",
+ ["ob|What is OpenTelemetry (flow)"]);
+
+// ======================= ANALYTICS & ORGANIZATIONS (8) =======================
+Q("AO","s","Which question does Analytics answer, versus telemetry, tracing and metering?",
+ ["*'What can we learn?' (trends, usage patterns, product decisions)","'What is happening now?'","'Where did it go wrong?'","'What counts?'"],
+ "The Metering & Billing course frames four different questions. Telemetry asks 'what is happening now?' (live state, incidents). Tracing asks 'where did it go wrong?' (root cause across services). Analytics asks 'what can we learn?' (trends, usage patterns, product decisions). Metering asks 'what counts?' (hard metrics mapping to economic value and billing, which must be exact and auditable).",
+ ["mb|Metering Is Not Observability"]);
+
+Q("AO","s","Where do you build a custom Analytics report in Konnect?",
+ ["*Analytics > Reports > New Report","Gateway Manager > Plugins","Organization > Teams","Dev Portal > Settings"],
+ "Custom reports are built from Analytics > Reports > New Report in the Konnect menu, where you pick the time range, chart type and measures and dimensions (for example Request Count by API Product and Application). Konnect shows daily granularity for custom queries and for queries over one week. Gateway Manager is for gateway configuration and Organization > Teams is for access control.",
+ ["https://docs.konghq.com/konnect/analytics/use-cases"]);
+
+Q("AO","s","Which role grants stakeholders read access to analytics?",
+ ["*Analytics Viewer","Identity Admin","Integration Admin","Billing Writer"],
+ "Konnect's analytics use-case guide suggests granting stakeholders the Analytics Viewer role in the organization so they can see usage reports without being able to change configuration. Identity Admin manages users, teams and tokens, and Integration Admin installs Catalog integrations; neither is the read-only analytics role.",
+ ["https://docs.konghq.com/konnect/analytics/use-cases"]);
+
+Q("AO","s","Who can manage users, teams and roles in a Konnect organization?",
+ ["*Members of the Organization Admin team or users with the Identity Admin role","Any developer","Only Kong staff","Only portal developers"],
+ "You must be a member of the Organization Admin team or hold the Identity Admin role to manage users, teams and roles. Konnect provides predefined teams whose roles cannot be modified or deleted (and which can access all geographic regions) as well as custom teams where you pick any supported roles. Developers and portal users do not manage organization access.",
+ ["https://developer.konghq.com/konnect-platform/teams-and-roles/"]);
+
+Q("AO","s","Which statement about Personal Access Tokens is correct?",
+ ["*A PAT carries the permissions of the user, with a limit of 10 per user","PATs have unlimited permissions","PATs are limited to 100 per user","PATs bypass RBAC"],
+ "A Personal Access Token lets you call the Konnect API and CLIs (such as decK) as your own user: it is granted all permissions your current role assignments give you, there is a limit of 10 PATs per user, and Org Admins can revoke the PATs of users who leave. PATs never bypass RBAC and are not unlimited.",
+ ["https://developer.konghq.com/konnect-api/","conf|Authentication"]);
+
+Q("AO","s","What is a Konnect system account?",
+ ["*A service account for automation with no sign-in credentials, so it cannot access the UI","A shared human admin login","A data plane node","A billing customer"],
+ "A system account is a service account in Konnect that is not tied to a person or email address and has no sign-in credentials, so it cannot access the UI and is intended for APIs and CLIs such as automation and CI/CD pipelines. It can be assigned roles and added to teams, and uses system account access tokens. This is the recommended alternative to a PAT for pipelines.",
+ ["https://docs.konghq.com/konnect/org-management/system-accounts","conf|Authentication"]);
+
+Q("AO","s","When an Okta (IdP) integration is enabled, what happens to Konnect users and teams?",
+ ["*They become read-only in Konnect","They are deleted","They gain extra roles","Nothing changes"],
+ "When the Okta integration is enabled, the identity provider becomes the source of truth, so Konnect users and teams become read-only in Konnect. This reinforces the course point that IdP groups map to Konnect RBAC. Teams and roles can additionally be assigned to specific geographic regions.",
+ ["https://developer.konghq.com/konnect-platform/teams-and-roles/"]);
+
+Q("AO","s","Teams and roles assigned to a specific geographic region can access what?",
+ ["*Only Konnect objects located in that same geo","All regions","Nothing","Only the Dev Portal"],
+ "Teams and roles can be assigned to a specific geographic region; they then only access Konnect objects (such as Services) located in the same geo. By contrast, predefined roles and teams automatically get access to all geographic regions. This matters for data-residency style designs where a team should only reach resources in one region.",
+ ["https://developer.konghq.com/konnect-platform/teams-and-roles/"]);
+
+
+const DOMAINS = {
+  PF:"Platform Fundamentals", GW:"API Gateway", AI:"AI Gateway", EG:"Event Gateway", ID:"Identity",
+  DP:"Developer Portal", CT:"Catalog", MB:"Metering & Billing", OB:"Observability", AO:"Analytics & Organizations"
+};
+const DOCS = {
+  ov:"KKLL-102-010 Konnect Platform Overview", cfg:"KKLL-102-020 API Gateway Configuration Objects",
+  conf:"KKLL-102-030 Configure API Gateway", dp:"KKLL-102-040 Konnect Developer Portal",
+  ai:"KKLL-102-050 Kong AI Gateway", ob:"KKLL-102-060 Konnect Observability",
+  mb:"KKLL-102-070 Konnect Metering and Billing", id:"KKLL-102-080 Kong Identity",
+  ws:"KKLL-102-000 Konnect Workshop Introduction"
+};
+const TOTAL = 60, DURATION = 60 * 60; // seconds
+const LS_KEY = "kongKonnectPractice.v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LET = "ABCDEFGH";
+
+// ---- normalise bank: strip "*" markers into correct-answer index list ----
+BANK.forEach(b => {
+  b.opts = b.o.map(x => ({ text: x.replace(/^\*/, ""), ok: x.startsWith("*") }));
+});
+
+// ---- storage helpers (fail-safe) ----
+function loadStore(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {seen:[],attempts:[]}; }catch(e){ return {seen:[],attempts:[]}; } }
+function saveStore(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch(e){} }
+let store = loadStore();
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// ---- stratified random draw, no duplicates, prefers unseen ----
+function drawQuestions(){
+  const seen = new Set(store.seen);
+  if (BANK.every(b => seen.has(b.id))) seen.clear();
+  const by = {};
+  BANK.forEach(b => (by[b.d] = by[b.d] || []).push(b));
+  const doms = Object.keys(by);
+  // quota per domain = proportional share of TOTAL (half of each domain for a 120 bank)
+  let quotas = {}, used = 0;
+  doms.forEach(d => { quotas[d] = Math.floor(by[d].length * TOTAL / BANK.length); used += quotas[d]; });
+  const rem = doms.map(d => ({d, r: (by[d].length * TOTAL / BANK.length) % 1})).sort((a,b)=>b.r-a.r);
+  for (let i=0; used < TOTAL; i++, used++) quotas[rem[i % rem.length].d]++;
+  let picked = [];
+  doms.forEach(d => {
+    const pool = shuffle(by[d]).sort((a,b) => (seen.has(a.id)?1:0) - (seen.has(b.id)?1:0)); // stable: unseen first, random within
+    picked = picked.concat(pool.slice(0, quotas[d]));
+  });
+  picked = shuffle(picked);
+  // build exam items with shuffled options
+  return picked.map(b => ({ q:b, order: shuffle(b.opts.map((_,i)=>i)), sel: [], flag:false }));
+}
+
+// ---- state ----
+let exam = [], cur = 0, endAt = 0, startedAt = 0, tick = null, submitted = false, autoSubmitted = false;
+
+function show(id){ ["start","exam","results"].forEach(x => $("#"+x).classList.toggle("hide", x!==id)); window.scrollTo(0,0); }
+
+function renderStart(){
+  $("#bankN").textContent = BANK.length;
+  const cnt = {}; BANK.forEach(b => cnt[b.d] = (cnt[b.d]||0)+1);
+  $("#domTable").innerHTML = "<tr><th>Domain</th><th>In bank</th><th>Per attempt</th></tr>" +
+    Object.keys(DOMAINS).map(d => `<tr><td>${DOMAINS[d]}</td><td>${cnt[d]||0}</td><td>${Math.round((cnt[d]||0)*TOTAL/BANK.length)}</td></tr>`).join("");
+  const a = store.attempts;
+  if (a.length){
+    const best = Math.max(...a.map(x=>x.pct));
+    $("#history").textContent = `Previous attempts on this browser: ${a.length} \u00b7 best ${best}% \u00b7 last ${a[a.length-1].pct}% \u00b7 questions seen so far: ${new Set(store.seen).size}/${BANK.length}`;
+  } else $("#history").textContent = "";
+}
+
+function startExam(){
+  exam = drawQuestions(); cur = 0; submitted = false; autoSubmitted = false;
+  startedAt = Date.now(); endAt = startedAt + DURATION*1000;
+  $("#timer").classList.remove("hide");
+  show("exam"); renderQ(); renderTimer();
+  clearInterval(tick); tick = setInterval(renderTimer, 250);
+}
+
+function fmt(s){ s=Math.max(0,s); const m=Math.floor(s/60), r=s%60; return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0"); }
+function renderTimer(){
+  const left = Math.ceil((endAt - Date.now())/1000);
+  $("#timer").textContent = fmt(left);
+  $("#timer").classList.toggle("low", left <= 300);
+  if (left <= 0 && !submitted){ autoSubmitted = true; finish(); }
+}
+
+function renderQ(){
+  const it = exam[cur], b = it.q, multi = b.t === "m";
+  $("#qNo").textContent = `Question ${cur+1} of ${exam.length}`;
+  $("#qDom").textContent = DOMAINS[b.d];
+  $("#qMulti").classList.toggle("hide", !multi);
+  $("#flagState").textContent = it.flag ? "\u2691 Flagged" : "";
+  $("#qText").textContent = b.q;
+  $("#opts").innerHTML = it.order.map((oi,pos) =>
+    `<div class="opt ${it.sel.includes(oi)?"sel":""}" data-oi="${oi}"><span class="k">${LET[pos]}</span><span>${esc(b.opts[oi].text)}</span></div>`).join("");
+  document.querySelectorAll("#opts .opt").forEach(el => el.onclick = () => pick(+el.dataset.oi));
+  $("#btnPrev").disabled = cur===0;
+  $("#btnNext").disabled = cur===exam.length-1;
+  $("#btnFlag").textContent = it.flag ? "\u2691 Unflag" : "\u2691 Flag for review";
+  renderPalette();
+}
+function pick(oi){
+  const it = exam[cur], multi = it.q.t==="m";
+  if (multi){
+    const i = it.sel.indexOf(oi);
+    if (i>=0) it.sel.splice(i,1); else { if (it.sel.length>=2) it.sel.shift(); it.sel.push(oi); }
+  } else it.sel = [oi];
+  renderQ();
+}
+function renderPalette(){
+  $("#palette").innerHTML = exam.map((it,i) =>
+    `<button class="${it.sel.length?"ans":""} ${i===cur?"cur":""} ${it.flag?"fl":""}" data-i="${i}">${i+1}</button>`).join("");
+  document.querySelectorAll("#palette button").forEach(b => b.onclick = () => { cur = +b.dataset.i; renderQ(); });
+  const answered = exam.filter(x=>x.sel.length).length, flagged = exam.filter(x=>x.flag).length;
+  $("#summaryLine").textContent = `${answered}/${exam.length} answered \u00b7 ${flagged} flagged`;
+  $("#progressTxt").textContent = `${answered}/${exam.length} answered`;
+}
+
+// ---- grading ----
+function isCorrect(it){
+  const need = it.q.opts.map((o,i)=>o.ok?i:-1).filter(i=>i>=0).sort().join(",");
+  return it.sel.slice().sort().join(",") === need;
+}
+function finish(){
+  if (submitted) return; submitted = true; clearInterval(tick);
+  $("#timer").classList.add("hide"); $("#progressTxt").textContent = "";
+  if ($("#dlg").open) $("#dlg").close();
+  const used = Math.min(DURATION, Math.round((Date.now()-startedAt)/1000));
+  const correct = exam.filter(isCorrect).length, pct = Math.round(correct*1000/exam.length)/10;
+  store.seen = Array.from(new Set(store.seen.concat(exam.map(x=>x.q.id))));
+  if (store.seen.length >= BANK.length) store.seen = [];
+  store.attempts.push({ t: Date.now(), correct, pct: Math.round(pct), used });
+  saveStore(store);
+  renderResults(correct, pct, used);
+  show("results");
+}
+
+function renderResults(correct, pct, used){
+  $("#pct").textContent = pct + "%";
+  const ring = $("#ring"); ring.style.setProperty("--p", pct);
+  ring.style.setProperty("--c", pct>=90?"var(--ok)":pct>=75?"#e0a100":"var(--bad)");
+  $("#scoreLine").textContent = `${correct} / ${exam.length} correct`;
+  const v = $("#verdict");
+  if (pct>=90){ v.className="verdict g"; v.textContent="Target reached: 90%+ demonstrated mastery. Repeat on fresh questions to confirm consistency."; }
+  else if (pct>=75){ v.className="verdict y"; v.textContent="Above the 75% pass mark, but below your 90% target. Review the weak domains below."; }
+  else { v.className="verdict r"; v.textContent="Below the 75% pass mark. Study the explanations and the referenced slides, then retry."; }
+  $("#timeLine").textContent = (autoSubmitted ? "Time expired: exam auto-submitted. " : "") + `Time used: ${fmt(used)} of 60:00 \u00b7 Unanswered: ${exam.filter(x=>!x.sel.length).length}`;
+
+  const st = {};
+  exam.forEach(it => { const d=it.q.d; st[d]=st[d]||{n:0,c:0}; st[d].n++; if(isCorrect(it)) st[d].c++; });
+  const rows = Object.keys(st).map(d => ({d, n:st[d].n, c:st[d].c, p:Math.round(st[d].c*100/st[d].n)})).sort((a,b)=>a.p-b.p);
+  $("#domResults").innerHTML = "<tr><th>Domain</th><th>Score</th><th></th><th>%</th></tr>" + rows.map(r =>
+    `<tr><td>${DOMAINS[r.d]}</td><td>${r.c}/${r.n}</td><td><div class="bar"><i class="${r.p>=90?"hi":r.p>=75?"mid":"lo"}" style="width:${r.p}%"></i></div></td><td>${r.p}%</td></tr>`).join("");
+  const weak = rows.filter(r=>r.p<90).map(r=>DOMAINS[r.d]);
+  $("#focus").textContent = weak.length ? "Focus next on: " + weak.join(", ") + "." : "All domains at 90% or above in this attempt.";
+  buildFilters(); renderReview("all");
+}
+
+function buildFilters(){
+  const defs = [["all","All"],["wrong","Incorrect"],["un","Unanswered"],["flag","Flagged"],["ok","Correct"]];
+  $("#filters").innerHTML = defs.map(([k,l],i)=>`<button data-f="${k}" class="${i===0?"on":""}">${l}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); renderReview(b.dataset.f);
+  });
+}
+function refHtml(r){
+  if (/^https?:/.test(r)){ const u=new URL(r); return `<li><a href="${esc(r)}" target="_blank" rel="noopener">${esc(u.hostname+u.pathname)}</a></li>`; }
+  const [k,s] = r.split("|");
+  return `<li>Attached file: <b>${esc(DOCS[k]||k)}</b>${s?` &mdash; slide: <i>${esc(s)}</i>`:""}</li>`;
+}
+function renderReview(f){
+  const html = exam.map((it,i) => {
+    const ok = isCorrect(it), un = !it.sel.length;
+    const status = un?"u":ok?"c":"w";
+    if (f==="wrong" && (ok||un)) return ""; if (f==="un" && !un) return ""; if (f==="flag" && !it.flag) return ""; if (f==="ok" && !ok) return "";
+    const b = it.q;
+    const opts = it.order.map((oi,pos) => {
+      const o=b.opts[oi], chosen=it.sel.includes(oi);
+      const cls = o.ok ? "ok" : (chosen ? "no" : "");
+      const note = o.ok ? (chosen?" \u2713 your answer (correct)":" \u2713 correct answer") : (chosen?" \u2717 your answer":"");
+      return `<div class="opt static ${cls}"><span class="k">${LET[pos]}</span><span>${esc(o.text)}<b>${note}</b></span></div>`;
+    }).join("");
+    return `<div class="card rev ${status}">
+      <div class="meta"><b>Q${i+1}</b><span class="tag">${DOMAINS[b.d]}</span>${b.t==="m"?'<span class="tag multi">Select TWO</span>':""}
+      <span class="pill ${status}">${un?"Not answered":ok?"Correct":"Incorrect"}</span>${it.flag?"<span>\u2691 flagged</span>":""}</div>
+      <div class="q">${esc(b.q)}</div>${opts}
+      <div class="expl"><h4>Explanation</h4>${esc(b.e)}
+      <ul class="refs">${b.r.map(refHtml).join("")}</ul></div></div>`;
+  }).join("");
+  $("#review").innerHTML = html || '<p class="small">No questions in this filter.</p>';
+}
+
+// ---- dialog / events ----
+function confirmSubmit(){
+  const un = exam.filter(x=>!x.sel.length).length, fl = exam.filter(x=>x.flag).length;
+  $("#dlgTitle").textContent = "Submit the exam?";
+  $("#dlgBody").textContent = `${un} unanswered, ${fl} flagged. After submitting you cannot change your answers.`;
+  $("#dlg").showModal();
+}
+$("#btnStart").onclick = startExam;
+$("#btnAgain").onclick = () => { renderStart(); show("start"); };
+$("#btnTop").onclick = () => window.scrollTo(0,0);
+$("#btnPrev").onclick = () => { if(cur>0){cur--;renderQ();} };
+$("#btnNext").onclick = () => { if(cur<exam.length-1){cur++;renderQ();} };
+$("#btnFlag").onclick = () => { exam[cur].flag = !exam[cur].flag; renderQ(); };
+$("#btnSubmit").onclick = confirmSubmit;
+$("#dlgNo").onclick = () => $("#dlg").close();
+$("#dlgYes").onclick = () => { $("#dlg").close(); finish(); };
+document.addEventListener("keydown", e => {
+  if ($("#exam").classList.contains("hide") || $("#dlg").open) return;
+  if (e.key==="ArrowRight") $("#btnNext").click(); else if (e.key==="ArrowLeft") $("#btnPrev").click();
+});
+window.addEventListener("beforeunload", e => { if (!$("#exam").classList.contains("hide") && !submitted){ e.preventDefault(); e.returnValue=""; } });
+renderStart();
+</script>
+</body>
+</html>
